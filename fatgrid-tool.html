@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FatGrid Outreach Tool - Link Building Agency</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+        }
+
+        .search-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            height: fit-content;
+        }
+
+        .results-panel {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.85rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            margin-top: 10px;
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 15px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+            border-left: 4px solid #667eea;
+        }
+
+        .stat-card h3 {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .filters-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filters-row input,
+        .filters-row select {
+            padding: 10px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .results-table th,
+        .results-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .results-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+            position: sticky;
+            top: 0;
+        }
+
+        .results-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .domain-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .domain-link:hover {
+            text-decoration: underline;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .badge-guest {
+            background: #e3f2fd;
+            color: #1976d2;
+        }
+
+        .badge-insertion {
+            background: #f3e5f5;
+            color: #7b1fa2;
+        }
+
+        .badge-sponsored {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .price-tag {
+            font-weight: 700;
+            color: #28a745;
+            font-size: 1.1rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error-message {
+            background: #fee;
+            border: 1px solid #fcc;
+            color: #c00;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .success-message {
+            background: #efe;
+            border: 1px solid #cfc;
+            color: #060;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .export-buttons button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-export-csv {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-export-json {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-copy {
+            background: #6c757d;
+            color: white;
+        }
+
+        .niche-selector {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .niche-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .niche-checkbox:hover {
+            background: #e9ecef;
+        }
+
+        .niche-checkbox input {
+            width: auto;
+        }
+
+        .advanced-toggle {
+            background: none;
+            border: none;
+            color: #667eea;
+            cursor: pointer;
+            font-size: 0.95rem;
+            padding: 5px 0;
+            text-decoration: underline;
+        }
+
+        .advanced-options {
+            display: none;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .advanced-options.show {
+            display: block;
+        }
+
+        .quick-presets {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 15px;
+        }
+
+        .preset-btn {
+            padding: 8px 15px;
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .checkbox-item input {
+            width: auto;
+        }
+
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-bar {
+                flex-direction: column;
+            }
+            
+            .filters-row {
+                flex-direction: column;
+            }
+            
+            .filters-row input,
+            .filters-row select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔗 FatGrid Outreach Tool</h1>
+            <p>Find high-quality link building opportunities for your agency</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Search Panel -->
+            <div class="search-panel">
+                <h2 style="margin-bottom: 20px; color: #333;">Search Parameters</h2>
+                
+                <div class="quick-presets">
+                    <button class="preset-btn" onclick="applyPreset('canada_home')">🇨🇦 Canada Home</button>
+                    <button class="preset-btn" onclick="applyPreset('us_tech')">🇺🇸 US Tech</button>
+                    <button class="preset-btn" onclick="applyPreset('uk_finance')">🇬🇧 UK Finance</button>
+                    <button class="preset-btn" onclick="applyPreset('budget_friendly')">💰 Under $50</button>
+                    <button class="preset-btn" onclick="applyPreset('high_dr')">⭐ High DR 50+</button>
+                </div>
+
+                <form id="searchForm">
+                    <div class="form-group">
+                        <label for="country">Country / Database *</label>
+                        <select id="country" required>
+                            <option value="ca">Canada 🇨🇦</option>
+                            <option value="us">United States 🇺🇸</option>
+                            <option value="uk">United Kingdom 🇬🇧</option>
+                            <option value="au">Australia 🇦🇺</option>
+                            <option value="de">Germany 🇩🇪</option>
+                            <option value="fr">France 🇫🇷</option>
+                            <option value="es">Spain 🇪🇸</option>
+                            <option value="it">Italy 🇮🇹</option>
+                            <option value="nl">Netherlands 🇳🇱</option>
+                            <option value="in">India 🇮🇳</option>
+                            <option value="br">Brazil 🇧🇷</option>
+                            <option value="mx">Mexico 🇲🇽</option>
+                            <option value="jp">Japan 🇯🇵</option>
+                            <option value="global">Global</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="limit">Number of Results *</label>
+                        <input type="number" id="limit" value="10" min="1" max="500" required>
+                        <small>Maximum 500 per request</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Categories</label>
+                        <input type="text" id="categories" placeholder="e.g., Home, Technology, Finance">
+                        <small>Comma-separated category names</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Niches (Special Industries)</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="niche_casino" value="casino">
+                                <label for="niche_casino">Casino</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="niche_crypto" value="crypto">
+                                <label for="niche_crypto">Crypto</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="niche_adult" value="adult">
+                                <label for="niche_adult">Adult</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="niche_dating" value="dating">
+                                <label for="niche_dating">Dating</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="niche_cbd" value="cbd">
+                                <label for="niche_cbd">CBD</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="niche_medicine" value="medicine">
+                                <label for="niche_medicine">Medicine</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="niche_finance" value="finance">
+                                <label for="niche_finance">Finance</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="advanced-toggle" onclick="toggleAdvanced()">
+                        ⚙️ Advanced Filters
+                    </button>
+
+                    <div class="advanced-options" id="advancedOptions">
+                        <div class="form-group">
+                            <label>Price Range (USD)</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="number" id="minPrice" placeholder="Min" min="0">
+                                <input type="number" id="maxPrice" placeholder="Max" min="0">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Domain Rating (DR) Range</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="number" id="minDr" placeholder="Min DR" min="0" max="100">
+                                <input type="number" id="maxDr" placeholder="Max DR" min="0" max="100">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Authority Score Range</label>
+                            <div style="display: flex; gap: 10px;">
+                                <input type="number" id="minAs" placeholder="Min AS" min="0" max="100">
+                                <input type="number" id="maxAs" placeholder="Max AS" min="0" max="100">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Minimum Organic Traffic</label>
+                            <input type="number" id="minTraffic" placeholder="Monthly organic traffic" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Link Type</label>
+                            <select id="linkFollow">
+                                <option value="">All Types</option>
+                                <option value="dofollow">Do Follow Only</option>
+                                <option value="nofollow">No Follow Only</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Offer Type</label>
+                            <select id="offerType">
+                                <option value="">All Types</option>
+                                <option value="guest_post">Guest Post</option>
+                                <option value="link_insertion">Link Insertion</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" id="excludeSponsored">
+                                Exclude Sponsored Sites
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Language</label>
+                            <input type="text" id="languages" placeholder="e.g., en, es, fr">
+                            <small>Comma-separated language codes</small>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn" id="searchBtn">
+                        🔍 Search Domains
+                    </button>
+                </form>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel">
+                <h2 style="margin-bottom: 20px; color: #333;">Search Results</h2>
+                
+                <div id="messageArea"></div>
+
+                <div id="statsBar" class="stats-bar hidden">
+                    <div class="stat-card">
+                        <h3>Total Results</h3>
+                        <div class="value" id="totalResults">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Avg Price</h3>
+                        <div class="value" id="avgPrice">$0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Avg DR</h3>
+                        <div class="value" id="avgDr">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Avg Traffic</h3>
+                        <div class="value" id="avgTraffic">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Est. Total Cost</h3>
+                        <div class="value" id="estCost">$0</div>
+                    </div>
+                </div>
+
+                <div id="filtersRow" class="filters-row hidden">
+                    <input type="text" id="filterDomain" placeholder="Filter by domain..." onkeyup="filterResults()">
+                    <select id="filterType" onchange="filterResults()">
+                        <option value="">All Types</option>
+                        <option value="guest_post">Guest Post</option>
+                        <option value="link_insertion">Link Insertion</option>
+                    </select>
+                    <select id="sortBy" onchange="sortResults()">
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="dr_desc">DR: High to Low</option>
+                        <option value="dr_asc">DR: Low to High</option>
+                        <option value="traffic_desc">Traffic: High to Low</option>
+                    </select>
+                </div>
+
+                <div id="resultsContent">
+                    <div class="loading">
+                        <p>Enter your search parameters and click "Search Domains" to get started.</p>
+                    </div>
+                </div>
+
+                <div id="exportButtons" class="export-buttons hidden">
+                    <button class="btn-export-csv" onclick="exportToCSV()">📄 Export CSV</button>
+                    <button class="btn-export-json" onclick="exportToJSON()">📋 Export JSON</button>
+                    <button class="btn-copy" onclick="copyToClipboard()">📋 Copy Domains</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_KEY = 'UPdCpBKC5Prch3SBFxPK3xgDD5hpyzBb';
+        const BASE_URL = 'https://api.fatgrid.com/api/public';
+        
+        let currentResults = [];
+        let filteredResults = [];
+
+        // Preset configurations
+        const presets = {
+            canada_home: {
+                country: 'ca',
+                limit: 10,
+                categories: 'Home',
+                maxPrice: 100
+            },
+            us_tech: {
+                country: 'us',
+                limit: 15,
+                categories: 'Technology',
+                maxPrice: 150,
+                minDr: 20
+            },
+            uk_finance: {
+                country: 'uk',
+                limit: 10,
+                categories: 'Finance',
+                maxPrice: 200,
+                minDr: 30
+            },
+            budget_friendly: {
+                country: 'us',
+                limit: 20,
+                maxPrice: 50
+            },
+            high_dr: {
+                country: 'us',
+                limit: 10,
+                minDr: 50
+            }
+        };
+
+        function applyPreset(presetName) {
+            const preset = presets[presetName];
+            if (!preset) return;
+
+            document.getElementById('country').value = preset.country;
+            document.getElementById('limit').value = preset.limit || 10;
+            
+            if (preset.categories) {
+                document.getElementById('categories').value = preset.categories;
+            }
+            
+            if (preset.maxPrice !== undefined) {
+                document.getElementById('maxPrice').value = preset.maxPrice;
+            }
+            
+            if (preset.minPrice !== undefined) {
+                document.getElementById('minPrice').value = preset.minPrice;
+            }
+            
+            if (preset.minDr !== undefined) {
+                document.getElementById('minDr').value = preset.minDr;
+            }
+            
+            if (preset.maxDr !== undefined) {
+                document.getElementById('maxDr').value = preset.maxDr;
+            }
+
+            // Show message
+            showMessage(`Applied preset: ${presetName.replace('_', ' ').toUpperCase()}`, 'success');
+        }
+
+        function toggleAdvanced() {
+            const advanced = document.getElementById('advancedOptions');
+            advanced.classList.toggle('show');
+        }
+
+        function showMessage(message, type = 'info') {
+            const area = document.getElementById('messageArea');
+            const className = type === 'error' ? 'error-message' : 'success-message';
+            area.innerHTML = `<div class="${className}">${message}</div>`;
+            setTimeout(() => area.innerHTML = '', 5000);
+        }
+
+        function showLoading() {
+            document.getElementById('resultsContent').innerHTML = `
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <p>Searching FatGrid database...</p>
+                </div>
+            `;
+        }
+
+        async function searchDomains(e) {
+            e.preventDefault();
+            
+            const searchBtn = document.getElementById('searchBtn');
+            searchBtn.disabled = true;
+            searchBtn.textContent = '⏳ Searching...';
+            
+            showLoading();
+
+            try {
+                // Build query parameters
+                const params = new URLSearchParams({
+                    key: API_KEY,
+                    type: 'domains_list',
+                    page: 1,
+                    limit: document.getElementById('limit').value || 10,
+                    databases: document.getElementById('country').value
+                });
+
+                // Add optional parameters
+                const categories = document.getElementById('categories').value.trim();
+                if (categories) {
+                    params.append('categories', categories);
+                }
+
+                // Add selected niches
+                const niches = [];
+                ['casino', 'crypto', 'adult', 'dating', 'cbd', 'medicine', 'finance'].forEach(niche => {
+                    if (document.getElementById(`niche_${niche}`).checked) {
+                        niches.push(niche);
+                    }
+                });
+                if (niches.length > 0) {
+                    params.append('niches', niches.join(','));
+                }
+
+                // Advanced filters
+                const minPrice = document.getElementById('minPrice').value;
+                if (minPrice) params.append('minPrice', minPrice);
+
+                const maxPrice = document.getElementById('maxPrice').value;
+                if (maxPrice) params.append('maxPrice', maxPrice);
+
+                const minDr = document.getElementById('minDr').value;
+                if (minDr) params.append('minDr', minDr);
+
+                const maxDr = document.getElementById('maxDr').value;
+                if (maxDr) params.append('maxDr', maxDr);
+
+                const minAs = document.getElementById('minAs').value;
+                if (minAs) params.append('minAs', minAs);
+
+                const maxAs = document.getElementById('maxAs').value;
+                if (maxAs) params.append('maxAs', maxAs);
+
+                const minTraffic = document.getElementById('minTraffic').value;
+                if (minTraffic) params.append('minTotalOrganicTraffic', minTraffic);
+
+                const linkFollow = document.getElementById('linkFollow').value;
+                if (linkFollow) params.append('linkFollow', linkFollow);
+
+                const offerType = document.getElementById('offerType').value;
+                if (offerType) params.append('offerType', offerType);
+
+                const excludeSponsored = document.getElementById('excludeSponsored').checked;
+                if (excludeSponsored) params.append('sponsored', 'false');
+
+                const languages = document.getElementById('languages').value.trim();
+                if (languages) params.append('languages', languages);
+
+                const url = `${BASE_URL}?${params.toString()}`;
+                console.log('API URL:', url);
+
+                const response = await fetch(url);
+                
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status} ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                
+                if (data.error) {
+                    throw new Error(data.message || 'Unknown API error');
+                }
+
+                currentResults = data.items || [];
+                filteredResults = [...currentResults];
+
+                if (currentResults.length === 0) {
+                    document.getElementById('resultsContent').innerHTML = `
+                        <div class="loading">
+                            <p>No results found. Try adjusting your filters.</p>
+                        </div>
+                    `;
+                    document.getElementById('statsBar').classList.add('hidden');
+                    document.getElementById('filtersRow').classList.add('hidden');
+                    document.getElementById('exportButtons').classList.add('hidden');
+                } else {
+                    displayResults(filteredResults);
+                    updateStats(filteredResults);
+                    document.getElementById('statsBar').classList.remove('hidden');
+                    document.getElementById('filtersRow').classList.remove('hidden');
+                    document.getElementById('exportButtons').classList.remove('hidden');
+                }
+
+                showMessage(`Found ${currentResults.length} domains!`, 'success');
+
+            } catch (error) {
+                console.error('Search error:', error);
+                document.getElementById('resultsContent').innerHTML = `
+                    <div class="error-message">
+                        <strong>Error:</strong> ${error.message}<br><br>
+                        Please check your API key and try again.
+                    </div>
+                `;
+                showMessage(error.message, 'error');
+            } finally {
+                searchBtn.disabled = false;
+                searchBtn.textContent = '🔍 Search Domains';
+            }
+        }
+
+        function displayResults(results) {
+            if (results.length === 0) {
+                document.getElementById('resultsContent').innerHTML = '<p>No results to display.</p>';
+                return;
+            }
+
+            let html = `
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Domain</th>
+                            <th>DR</th>
+                            <th>AS</th>
+                            <th>Traffic</th>
+                            <th>Type</th>
+                            <th>Categories</th>
+                            <th>Marketplace</th>
+                            <th>Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+
+            results.forEach(item => {
+                const typeBadge = item.type === 'guest_post' 
+                    ? '<span class="badge badge-guest">Guest Post</span>'
+                    : '<span class="badge badge-insertion">Link Insertion</span>';
+                
+                const sponsoredBadge = item.sponsored ? '<span class="badge badge-sponsored">Sponsored</span>' : '';
+                
+                const resourceInfo = item.resources && item.resources.length > 0 
+                    ? `${item.resources[0].resource} (${item.resources[0].rating || 'N/A'})`
+                    : 'N/A';
+
+                html += `
+                    <tr>
+                        <td>
+                            <a href="https://${item.url}" target="_blank" class="domain-link">${item.url}</a>
+                            ${sponsoredBadge}
+                        </td>
+                        <td><strong>${item.dr || 'N/A'}</strong></td>
+                        <td>${item.authorityScore || 'N/A'}</td>
+                        <td>${item.totalOrganicTraffic || item.traffic || 0}</td>
+                        <td>${typeBadge}</td>
+                        <td>${item.categories ? item.categories.join(', ') : 'N/A'}</td>
+                        <td>${resourceInfo}</td>
+                        <td class="price-tag">$${item.bestPrice || 'N/A'}</td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            document.getElementById('resultsContent').innerHTML = html;
+        }
+
+        function updateStats(results) {
+            const total = results.length;
+            const prices = results.filter(r => r.bestPrice).map(r => r.bestPrice);
+            const drs = results.filter(r => r.dr).map(r => r.dr);
+            const traffics = results.filter(r => r.totalOrganicTraffic || r.traffic).map(r => r.totalOrganicTraffic || r.traffic);
+
+            const avgPrice = prices.length > 0 
+                ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length) 
+                : 0;
+            const avgDr = drs.length > 0 
+                ? Math.round(drs.reduce((a, b) => a + b, 0) / drs.length) 
+                : 0;
+            const avgTraffic = traffics.length > 0 
+                ? Math.round(traffics.reduce((a, b) => a + b, 0) / traffics.length) 
+                : 0;
+            const estCost = prices.reduce((a, b) => a + b, 0);
+
+            document.getElementById('totalResults').textContent = total;
+            document.getElementById('avgPrice').textContent = `$${avgPrice}`;
+            document.getElementById('avgDr').textContent = avgDr;
+            document.getElementById('avgTraffic').textContent = avgTraffic.toLocaleString();
+            document.getElementById('estCost').textContent = `$${estCost.toLocaleString()}`;
+        }
+
+        function filterResults() {
+            const domainFilter = document.getElementById('filterDomain').value.toLowerCase();
+            const typeFilter = document.getElementById('filterType').value;
+
+            filteredResults = currentResults.filter(item => {
+                const matchesDomain = !domainFilter || item.url.toLowerCase().includes(domainFilter);
+                const matchesType = !typeFilter || item.type === typeFilter;
+                return matchesDomain && matchesType;
+            });
+
+            displayResults(filteredResults);
+            updateStats(filteredResults);
+        }
+
+        function sortResults() {
+            const sortBy = document.getElementById('sortBy').value;
+
+            filteredResults.sort((a, b) => {
+                switch (sortBy) {
+                    case 'price_asc':
+                        return (a.bestPrice || 0) - (b.bestPrice || 0);
+                    case 'price_desc':
+                        return (b.bestPrice || 0) - (a.bestPrice || 0);
+                    case 'dr_desc':
+                        return (b.dr || 0) - (a.dr || 0);
+                    case 'dr_asc':
+                        return (a.dr || 0) - (b.dr || 0);
+                    case 'traffic_desc':
+                        return ((b.totalOrganicTraffic || b.traffic || 0) - (a.totalOrganicTraffic || a.traffic || 0));
+                    default:
+                        return 0;
+                }
+            });
+
+            displayResults(filteredResults);
+        }
+
+        function exportToCSV() {
+            if (filteredResults.length === 0) {
+                showMessage('No results to export', 'error');
+                return;
+            }
+
+            const headers = ['Domain', 'DR', 'Authority Score', 'Backlinks', 'Ref Domains', 'Price (USD)', 'Type', 'Categories', 'Traffic', 'Language', 'Database', 'Marketplace'];
+            const rows = filteredResults.map(item => [
+                item.url,
+                item.dr || '',
+                item.authorityScore || '',
+                item.backlinks || '',
+                item.refDomains || '',
+                item.bestPrice || '',
+                item.type,
+                (item.categories || []).join('; '),
+                item.totalOrganicTraffic || item.traffic || 0,
+                item.language || '',
+                item.database || '',
+                item.resources && item.resources.length > 0 ? item.resources[0].resource : ''
+            ]);
+
+            const csvContent = [headers.join(','), ...rows.map(row => row.map(cell => `"${cell}"`).join(','))].join('\n');
+            
+            const blob = new Blob([csvContent], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `fatgrid-results-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+
+            showMessage('CSV exported successfully!', 'success');
+        }
+
+        function exportToJSON() {
+            if (filteredResults.length === 0) {
+                showMessage('No results to export', 'error');
+                return;
+            }
+
+            const jsonContent = JSON.stringify(filteredResults, null, 2);
+            const blob = new Blob([jsonContent], { type: 'application/json' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `fatgrid-results-${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+            window.URL.revokeObjectURL(url);
+
+            showMessage('JSON exported successfully!', 'success');
+        }
+
+        function copyToClipboard() {
+            if (filteredResults.length === 0) {
+                showMessage('No results to copy', 'error');
+                return;
+            }
+
+            const domains = filteredResults.map(item => item.url).join('\n');
+            navigator.clipboard.writeText(domains).then(() => {
+                showMessage(`${filteredResults.length} domains copied to clipboard!`, 'success');
+            }).catch(err => {
+                showMessage('Failed to copy to clipboard', 'error');
+            });
+        }
+
+        // Event listeners
+        document.getElementById('searchForm').addEventListener('submit', searchDomains);
+
+        // Initialize with example values
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('FatGrid Outreach Tool loaded');
+        });
+    </script>
+</body>
+</html>
